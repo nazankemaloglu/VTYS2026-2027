@@ -1,0 +1,31 @@
+insert into Musteri(Ad,Soyad,Telefon,EhliyetNo) values 
+('Ayşe','Yılmaz','05552011001','B123456 '),
+('Mehmet', 'Kaya', '05552011002', 'B234567' ),
+('Zeynep', 'Demir', '0555 201 10 03', 'B345678' ),
+('Emre', 'Şahin', '05552011004', 'B456789' ),
+('Elif', 'Arslan', '05552011005', 'B567890')
+
+select Ad,Soyad from Musteri
+
+insert into Arac(Plaka,Marka,Modell,Yil,GunlukUcret,Durum)
+values
+('32 ABC 101', 'Renault','Clio',2022, 1200, 'Uygun'),
+('32 DEF 202', 'Fiat', 'Egea', 2023, 1350, 'Kirada' ),
+('32 GHI 303', 'Toyota', 'Corolla', 2021, 1500, 'Uygun'),
+('32 JKL 404', 'Hyundai', 'i20', 2022,1250,'Bakımda' ),
+('32 MNO 505', 'Dacia', 'Duster', 2023, 1800, 'Kirada')
+
+select Marka,Modell from Arac
+
+insert into Kiralama(M_Id, A_Id, AlisTarihi,TeslimTarihi, ToplamUcret)
+values 
+(1001, 202, '2026-02-03', '2026-02-06', 4050),
+(1003, 205, '2026-02-05', '2026-02-08', 5400),
+(1002, 201, '2026-02-09', '2026-02-11', 2400),
+(1005, 203, '2026-02-12', '2026-02-15', 4500 )
+
+select * from Kiralama
+
+update Musteri set Telefon='05552223344' where MusteriId=1001
+
+delete from Arac where AracId=204

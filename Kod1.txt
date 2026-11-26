@@ -1,0 +1,30 @@
+create database AracKiralama
+
+
+use AracKiralama
+create table Musteri(
+MusteriId int identity(1001,1) primary key,
+Ad nvarchar(30) not null,
+Soyad nvarchar(30) not null,
+Telefon nvarchar(13) not null,
+EhliyetNo nvarchar(7) not null
+)
+
+create table Arac(
+AracId int identity(201,1) primary key,
+Plaka nvarchar(10) not null,
+Marka nvarchar(10) not null,
+Modell nvarchar(20) not null,
+Yil nvarchar(4) not null,
+GunlukUcret float not null,
+Durum nvarchar(10) not null
+)
+
+create table Kiralama(
+KiralamaId int identity(3001,1) primary key,
+M_Id int foreign key references Musteri(MusteriId) not null,
+A_Id int foreign key references Arac(AracId) not null,
+AlisTarihi Date not null,
+TeslimTarihi Date,
+ToplamUcret float 
+)
