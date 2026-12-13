@@ -1,0 +1,50 @@
+select * from Arac where Durum='Uygun'
+select Marka,Modell from Arac where GunlukUcret>=1300
+and GunlukUcret<=1500
+
+select * from Arac where Durum='Uygun'
+
+1. select Ad, Soyad from Musteri inner join Kiralama on 
+Musteri.MusteriId=Kiralama.M_Id
+where AlisTarihi>'2026-02-10' and 
+AlisTarihi<'2026-02-15 '
+
+select Ad,Soyad,Telefon, AlisTarihi from Musteri 
+inner join Kiralama on Musteri.MusteriId=Kiralama.M_Id 
+inner join Arac on Arac.AracId=Kiralama.A_Id
+where AlisTarihi<='2026-02-05' and TeslimTarihi>='2026-02-05' and 
+Plaka='32 DEF 202'
+
+select Ad,Soyad,Telefon, AlisTarihi from Musteri 
+inner join Kiralama on Musteri.MusteriId=Kiralama.M_Id 
+inner join Arac on Arac.AracId=Kiralama.A_Id
+where AlisTarihi<='2026-02-05' OR TeslimTarihi>='2026-02-05'
+
+2. select Ad, Soyad from Musteri where MusteriId IN
+(select M_Id from Kiralama where AlisTarihi<'2026-02-15' and 
+AlisTarihi>'2026-02-10')
+
+3. select Ad, Soyad, ToplamUcret from Musteri inner join Kiralama on 
+Musteri.MusteriId=Kiralama.M_Id
+where AlisTarihi>'2026-02-10' and 
+AlisTarihi<'2026-02-15 '
+
+4. select Ad, Soyad, ToplamUcret, Marka, Modell from Musteri 
+inner join Kiralama on 
+Musteri.MusteriId=Kiralama.M_Id inner join Arac on 
+Arac.AracId=Kiralama.A_Id
+where AlisTarihi>'2026-02-10' and 
+AlisTarihi<'2026-02-15 '
+
+5. select Ad, Soyad, AlisTarihi,ToplamUcret from Musteri inner join
+Kiralama on Kiralama.M_Id=Musteri.MusteriId inner join Arac on 
+Kiralama.A_Id=Arac.AracId where Yil<'2023'
+
+SELECT MusteriId, Ad, Soyad from Musteri where 
+MusteriId IN (select M_Id from Kiralama where AlisTarihi<='2026-02-05' and
+TeslimTarihi>='2026-02-05')
+
+select Ad,Soyad, Marka,Modell, ToplamUcret from Musteri inner join Kiralama on
+Kiralama.M_Id=Musteri.MusteriId inner join Arac on 
+Arac.AracId=Kiralama.A_Id 
+where ToplamUcret<=4500 and ToplamUcret>=2000
